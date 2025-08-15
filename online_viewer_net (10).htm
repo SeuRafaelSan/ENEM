@@ -1,0 +1,2402 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENEM 2024 - Ciências Humanas | SESI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a3a6c;
+            --secondary: #2c5aa0;
+            --accent: #3a86ff;
+            --light: #f1faee;
+            --dark: #1d3557;
+            --gray: #8d99ae;
+            --success: #2a9d8f;
+            --danger: #e63946;
+            --warning: #ff9e00;
+            --history: #8b4513;
+            --geography: #228b22;
+            --philosophy: #4b0082;
+            --sociology: #ff4500;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1d3557, #457b9d, #1d3557);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: rgba(29, 53, 87, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: rgba(58, 134, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            background: #2a6fdb;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #1d4e89;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-card.history {
+            border-top: 5px solid var(--history);
+        }
+
+        .feature-card.geography {
+            border-top: 5px solid var(--geography);
+        }
+
+        .feature-card.philosophy {
+            border-top: 5px solid var(--philosophy);
+        }
+
+        .feature-card.sociology {
+            border-top: 5px solid var(--sociology);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card.history i {
+            color: var(--history);
+        }
+
+        .feature-card.geography i {
+            color: var(--geography);
+        }
+
+        .feature-card.philosophy i {
+            color: var(--philosophy);
+        }
+
+        .feature-card.sociology i {
+            color: var(--sociology);
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 3rem auto;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+
+        .subject-header {
+            background: rgba(58, 134, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .question h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            background: rgba(58, 134, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .option.selected.correct {
+            background: rgba(42, 157, 143, 0.5);
+            border: 2px solid var(--success);
+            color: white;
+        }
+
+        .option.selected.incorrect {
+            background: rgba(230, 57, 70, 0.5);
+            border: 2px solid var(--danger);
+            color: white;
+        }
+
+        .option.correct {
+            background: rgba(42, 157, 143, 0.5);
+            border: 2px solid var(--success);
+            color: white;
+            animation: pulseCorrect 1.5s infinite;
+        }
+
+        .option.incorrect {
+            background: rgba(230, 57, 70, 0.5);
+            border: 2px solid var(--danger);
+            color: white;
+        }
+
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: var(--secondary);
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .justification {
+            background: rgba(42, 157, 143, 0.2);
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+            display: none;
+        }
+
+        .justification h4 {
+            margin-bottom: 0.5rem;
+            color: var(--success);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .progress-container {
+            margin: 2rem 0;
+        }
+
+        .progress-bar {
+            height: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: right;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .results {
+            text-align: center;
+            padding: 3rem;
+            display: none;
+        }
+
+        .results h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .score {
+            font-size: 5rem;
+            font-weight: 700;
+            margin: 2rem 0;
+            color: var(--accent);
+        }
+
+        .subjects {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .subject-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            min-width: 200px;
+        }
+
+        .subject-card h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-section p, .footer-section li {
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .team-info p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(58, 134, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseCorrect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>ENEM 2024 - <span>Ciências Humanas</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="#"><i class="fas fa-book"></i> Matérias</a></li>
+                    <li><a href="#"><i class="fas fa-chart-bar"></i> Desempenho</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Equipe</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Simulado ENEM 2024 - Ciências Humanas</h2>
+        <p>Prepare-se para o ENEM 2024 com nosso simulado interativo. Selecione uma área do conhecimento e responda apenas às questões daquela disciplina!</p>
+        <div>
+            <a href="#subjects" class="btn"><i class="fas fa-play"></i> Iniciar Teste</a>
+            <a href="https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D1_CD1.pdf" class="btn btn-secondary" target="_blank"><i class="fas fa-download"></i> Baixar PDF</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Áreas do Conhecimento</h2>
+        <div class="features" id="subjects">
+            <div class="feature-card history" data-subject="history">
+                <i class="fas fa-history"></i>
+                <h3>História</h3>
+                <p>Questões sobre processos históricos, transformações sociais e contextos culturais ao longo do tempo.</p>
+            </div>
+            <div class="feature-card geography" data-subject="geography">
+                <i class="fas fa-globe-americas"></i>
+                <h3>Geografia</h3>
+                <p>Análise de fenômenos geográficos, relações sociedade-espaço e dinâmicas territoriais.</p>
+            </div>
+            <div class="feature-card philosophy" data-subject="philosophy">
+                <i class="fas fa-balance-scale"></i>
+                <h3>Filosofia</h3>
+                <p>Reflexões sobre pensadores, correntes filosóficas e questões éticas fundamentais.</p>
+            </div>
+            <div class="feature-card sociology" data-subject="sociology">
+                <i class="fas fa-users"></i>
+                <h3>Sociologia</h3>
+                <p>Estudo das relações sociais, grupos, instituições e transformações culturais.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="team-info">
+            <h3>Super Humanos - Equipe de Ciências Humanas</h3>
+            <p>SESI João Ubaldo Ribeiro / Luís Eduardo Magalhães - Bahia</p>
+            <p>Professores especializados em preparação para o ENEM</p>
+        </div>
+    </div>
+
+    <!-- História -->
+    <div class="quiz-container" id="history-quiz">
+        <div class="back-button" onclick="backToSubjects()">
+            <i class="fas fa-arrow-left"></i> Voltar às áreas
+        </div>
+        <div class="subject-header">História</div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="history-progress-bar"></div>
+            </div>
+            <div class="progress-text" id="history-progress-text">Questão 1 de 11</div>
+        </div>
+        
+        <div class="question">
+            <h3>46. (ENEM 2024) Atribuo a causa desse florescimento estéril a um sistema de educação falso, extraído de livros sobre o assunto escrito por homens que, ao considerar as mulheres mais como fêmeas do que como criaturas humanas, estão mais ansiosos em torná-las damas sedutoras do que esposas afetuosas e mães racionais. O entendimento do sexo feminino tem sido tão distorcido por essa homenagem ilusória de que as mulheres civilizadas de nosso século, com raras exceções, anseiam apenas inspirar amor, quando deveriam nutrir uma ambição mais nobre e exigir respeito por suas capacidades e virtudes.</h3>
+            <p>Nesse texto, escrito no século XVIII, a autora reivindica para as mulheres a:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">recuperação de sua participação política.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">equiparação de ganhos salariais.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="true">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">valorização de seu papel social.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">distinção de padrões biológicos.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">ocupação de cargos públicos.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A autora critica a visão reducionista das mulheres como meras "fêmeas" e defende que elas deveriam ser valorizadas por suas capacidades e virtudes, não apenas por sua aparência ou função reprodutiva. Isso representa uma reivindicação pela valorização do papel social da mulher além dos estereótipos da época.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não menciona participação política, que era uma questão muito mais restrita na época.</li>
+                    <li><strong>B)</strong> A igualdade salarial não é abordada no texto, que foca mais na educação e percepção social.</li>
+                    <li><strong>D)</strong> O texto não discute diferenças biológicas entre os sexos.</li>
+                    <li><strong>E)</strong> Cargos públicos não são mencionados, sendo uma preocupação mais contemporânea.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>48. (ENEM 2024) Nascida na roça, sem instrução, criada em uma casa de família burguesa da cidade, criou-se na convivência com a escravidão. Viu a escravidão de perto, na sua nudez mais brutal, e ficou com a pele marcada para sempre. Mulher de cor, pobre, negra, feia, suja, levada a pontapés, dormindo sem lençóis em uma esteira, comendo em pé, apressada, os restos parcos e frios de duas velhas, vestida de algodões rotos, curvada para um trabalho sem descanso nem paga! Por quê? Que direito teriam uns a todas as primícias e regalos da vida, se havia outros que nem por uma nesga viam a felicidade?</h3>
+            <p>Nesse fragmento do romance de Júlia Lopes de Almeida, escrito no cenário brasileiro pós-abolição, a narradora:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">desvaloriza a arte produzida por mulheres.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">mostra a mudança das condições de moradia do povo negro.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">rompe com o projeto político de emancipação feminina.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="true">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">critica a exploração da força de trabalho da população negra.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">destaca a disputa de poder entre brancos e negros no século XIX.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto retrata de forma contundente as condições de vida da população negra no período pós-abolição, evidenciando a continuidade da exploração e da desigualdade social mesmo após o fim da escravidão legal. A crítica central é à persistência da exploração da força de trabalho negra.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não discute arte produzida por mulheres.</li>
+                    <li><strong>B)</strong> Embora mencione condições de vida, o foco não é especificamente a moradia.</li>
+                    <li><strong>C)</strong> O texto não aborda o projeto de emancipação feminina.</li>
+                    <li><strong>E)</strong> A disputa de poder entre raças não é o foco principal, e sim a exploração contínua.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>49. (ENEM 2024) — Não! — interrompeu D. Plácida. — Não se case, Bentinho; não se case, meu filho! O senhor Padre Cabral estava aqui ontem, e falou-me nisso. (...) Não se meta nisso, Bentinho; você não está em idade de casar, e a senhora D. Glória não aprova isso. Ora, meu Deus! Para que tanta pressa? Você tem tempo de sobra; ainda é quase menino. Espere ao menos alguns anos. (...) E depois, Bentinho, não se esqueça que você tem aqui uma mãe e uma tia que não podem ficar sem você. Pense também na sua carreira, que está apenas começando. Não se case, Bentinho; não se case!</h3>
+            <p>Ao tematizar o casamento, esse fragmento reproduz uma concepção de literatura romântica evidenciada na:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">defesa da igualdade de gêneros.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="true">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">importância atribuída à castidade.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">indignação com as injustiças sociais.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">interferência da riqueza sobre o amor.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">valorização das relações interpessoais.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto evidencia a preocupação romântica com a pureza e a castidade, especialmente feminina, como valor moral a ser preservado até o casamento, refletindo os ideais da época. A oposição ao casamento precoce está ligada à preservação da castidade.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não defende igualdade de gêneros, mas reforça papéis tradicionais.</li>
+                    <li><strong>C)</strong> Não há indignação com injustiças sociais em geral.</li>
+                    <li><strong>D)</strong> A riqueza e o amor não são o foco central da passagem.</li>
+                    <li><strong>E)</strong> Embora mencione relações familiares, o foco é a castidade e o momento apropriado para o casamento.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>50. (ENEM 2024) A imigração asiática para o Brasil ocorreu em três momentos distintos: a primeira leva foi composta por trabalhadores japoneses que chegaram em 1908, substituindo os escravizados africanos nas lavouras de café de São Paulo; a segunda leva ocorreu entre 1950 e 1960, quando os japoneses já estabelecidos no Brasil trouxeram familiares diretamente do Japão; a terceira leva ocorreu entre 1970 e 1980, quando jovens japoneses vieram ao Brasil em busca de oportunidades de trabalho e estudo.</h3>
+            <p>A imigração asiática para o Brasil, conforme apresentada no texto, concentrou-se inicialmente em:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Planícies costeiras.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Bacias continentais.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Zonas de subducção.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Áreas de denudação.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">Vertentes escarpadas.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A imigração japonesa concentrou-se inicialmente nas regiões cafeicultoras de São Paulo, que apresentam relevo acidentado com vertentes escarpadas, característico da região serrana paulista onde se desenvolveu a cafeicultura.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> As áreas costeiras não eram as principais regiões de cultivo de café.</li>
+                    <li><strong>B)</strong> Bacias continentais referem-se a grandes depressões, não ao relevo específico das regiões cafeicultoras.</li>
+                    <li><strong>C)</strong> Zonas de subducção são áreas geológicas de convergência de placas tectônicas, não relacionadas à imigração.</li>
+                    <li><strong>D)</strong> Áreas de denudação referem-se a processos erosivos, não ao tipo de relevo onde se estabeleceram os cafezais.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>51. (ENEM 2024) O movimento identitário norte-americano, conhecido como Black Lives Matter (BLM), surgiu em 2013 como resposta às mortes de jovens negros pelas forças policiais. O movimento reivindica mudanças estruturais no sistema de justiça criminal norte-americano, denunciando o racismo institucional e a violência policial contra a população negra. O BLM busca ampliar o debate sobre a desigualdade racial e promover ações concretas para combater o preconceito e a discriminação.</h3>
+            <p>A reivindicação do movimento norte-americano apresentado no texto consiste na necessidade de:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="true">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">manter a conquista de direitos sociais.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">integrar a diversidade do grupo identitário.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">priorizar a preservação de culturas africanas.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">defender a adoção de valores supremacistas.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">permitir a permanência do modelo androcêntrico.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O movimento BLM busca manter e ampliar os direitos sociais da população negra, combatendo o racismo estrutural e a violência policial, o que representa uma luta pela manutenção e conquista de direitos sociais.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>B)</strong> O texto não menciona integração de diversidade identitária.</li>
+                    <li><strong>C)</strong> A preservação de culturas africanas não é o foco principal do movimento descrito.</li>
+                    <li><strong>D)</strong> O BLM combate o supremacismo, não o defende.</li>
+                    <li><strong>E)</strong> O modelo androcêntrico não é mencionado no texto.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>70. (ENEM 2024) O Conselho de Segurança da Organização das Nações Unidas (ONU) é, junto com a Assembleia-Geral, o principal órgão deliberativo da organização. É composto por 15 membros, sendo cinco membros permanentes (Brasil, China, França, Reino Unido e Estados Unidos) e dez membros não permanentes eleitos pela Assembleia-Geral por dois anos. Os membros permanentes possuem direito de veto sobre qualquer decisão do Conselho.</h3>
+            <p>A composição e o funcionamento do organismo internacional apresentados revelam a seguinte característica das relações internacionais entre os países-membros:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Igualdade militar.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="true">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Assimetria política.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Consenso multipolar.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Equilíbrio estratégico.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">Soberania compartilhada.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A existência de membros permanentes com direito de veto demonstra uma assimetria política, onde alguns países possuem poderes especiais em relação aos demais. Essa estrutura reflete o desequilíbrio de poder que persiste nas relações internacionais desde a criação da ONU após a Segunda Guerra Mundial.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não discute igualdade militar entre os países.</li>
+                    <li><strong>C)</strong> Não há consenso multipolar, mas sim dominação de alguns países.</li>
+                    <li><strong>D)</strong> O equilíbrio estratégico não é evidenciado pela estrutura assimétrica.</li>
+                    <li><strong>E)</strong> A soberania não é compartilhada, mas sim exercida de forma desigual.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>73. (ENEM 2024) VIEIRA, A. P. L. O Departamento de Imprensa e Propaganda e a política editorial do Estado Novo (1937-1945). Rio de Janeiro: Unirio, 2019.</h3>
+            <p>A obra citada no texto trata especificamente da relação entre:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">censura e controle da informação durante o período democrático brasileiro.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">educação e formação cidadã no contexto da ditadura civil-militar.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="true">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">propaganda e política editorial no regime autoritário do Estado Novo.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">imprensa e liberdade de expressão durante a República Velha.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">comunicação e mobilização popular no período da Nova República.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O título da obra menciona explicitamente o Departamento de Imprensa e Propaganda (DIP) no contexto do Estado Novo (1937-1945), regime autoritário de Getúlio Vargas. O DIP foi responsável pelo controle da informação e pela propaganda oficial do governo durante esse período.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O Estado Novo não era um período democrático brasileiro.</li>
+                    <li><strong>B)</strong> A ditadura civil-militar ocorreu entre 1964 e 1985, não no período do Estado Novo.</li>
+                    <li><strong>D)</strong> A República Velha ocorreu entre 1889 e 1930, antes do Estado Novo.</li>
+                    <li><strong>E)</strong> A Nova República começou em 1985, muito depois do Estado Novo.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>75. (ENEM 2024) OLIVEIRA, E. D. A epistemologia da ancestralidade. Entrelugares: revista de sociopoética e abordagens afins, 2009. PAULINO, R. Ainda a lamentar. In: GONÇALVES, A. M. Um defeito de cor: romance. Rio de Janeiro: Record, 2024 (adaptado).</h3>
+            <p>A relação entre os textos apresentados indica que o romance de Ana Maria Gonçalves:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">reproduz conceitos acadêmicos sobre ancestralidade africana.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="true">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">incorpora discussões teóricas sobre conhecimento ancestral.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">critica a valorização da cultura africana na sociedade brasileira.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">desconhece os debates acadêmicos sobre identidade negra.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">simplifica as complexidades da experiência afro-brasileira.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A menção à obra acadêmica de E. D. Oliveira sobre "epistemologia da ancestralidade" em relação ao romance de Ana Maria Gonçalves sugere que o romance incorpora ou dialoga com discussões teóricas sobre conhecimento ancestral.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não afirma que o romance reproduz conceitos acadêmicos, mas sim que dialoga com eles.</li>
+                    <li><strong>C)</strong> O romance não critica a valorização da cultura africana, mas a explora.</li>
+                    <li><strong>D)</strong> O romance demonstra conhecimento dos debates acadêmicos ao dialogar com a obra citada.</li>
+                    <li><strong>E)</strong> O texto não sugere simplificação, mas sim incorporação teórica.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>81. (ENEM 2024) TEXTO I: A 13 de fevereiro de 1946, Graciliano Ramos escreve uma carta a Cândido Portinari relembrando uma visita que lhe fizera quando tivera a ocasião de apreciar algumas telas da série Retirantes. Diz o escritor alagoano: "Caríssimo Portinari: A sua carta chegou muito atrasada, e receio que esta resposta já não o ache fixando na tela a nossa pobre gente da roça. Não há trabalho mais digno, penso eu." TEXTO II: PROENÇA FILHO, D. Capitu: memórias póstumas. Rio de Janeiro: Atrium, 1998. (Fragmento da contracapa)</h3>
+            <p>A relação entre os textos apresentados indica que ambos:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">valorizam a representação da realidade social brasileira nas artes.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">criticam a estética modernista na arte brasileira do século XX.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">defendem a autonomia artística em relação às demandas sociais.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="true">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">promovem o diálogo entre literatura e outras formas de expressão.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">questionam o papel da arte como instrumento de crítica social.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A carta de Graciliano Ramos ao pintor Portinari demonstra o diálogo entre dois artistas de diferentes áreas (literatura e pintura) sobre a representação da realidade social brasileira. Ambos valorizam a dignidade do trabalho de representar a "pobre gente da roça", mostrando como diferentes formas de arte podem dialogar sobre temas comuns.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> Embora ambos representem a realidade social, o foco é o diálogo entre formas de expressão.</li>
+                    <li><strong>B)</strong> Não há crítica à estética modernista no texto.</li>
+                    <li><strong>C)</strong> O texto não discute autonomia artística em relação às demandas sociais.</li>
+                    <li><strong>E)</strong> O texto não questiona o papel da arte como crítica social, mas demonstra esse papel.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>85. (ENEM 2024) Sempre passo nervoso quando leio minha crônica neste jornal e percebo que escapuliu a palavra "coisa" em alguma frase. A "coisa" é um dos vocábulos mais abrangentes e úteis da língua portuguesa, mas parece ser considerada inadequada em certos contextos formais. No entanto, escritores como Machado de Assis, Guimarães Rosa e Clarice Lispector utilizaram-na com maestria em suas obras, demonstrando sua riqueza expressiva e sua capacidade de capturar nuances do pensamento e da experiência humana.</h3>
+            <p>A reflexão do cronista sobre o uso da palavra "coisa" evidencia:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">a tensão entre norma culta e variedades linguísticas no uso da língua.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">a importância da correção gramatical na produção textual jornalística.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">a valorização da tradição literária como referência para a escrita contemporânea.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">a necessidade de ampliar o vocabulário dos leitores de textos jornalísticos.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">a crítica aos preconceitos linguísticos presentes na sociedade brasileira.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto critica a visão preconceituosa que considera a palavra "coisa" inadequada em contextos formais, apesar de sua ampla utilização por grandes escritores brasileiros. Isso demonstra uma crítica aos preconceitos linguísticos presentes na sociedade.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> Embora haja tensão entre normas, o foco é a crítica ao preconceito, não a tensão em si.</li>
+                    <li><strong>B)</strong> O texto não discute correção gramatical em produção jornalística.</li>
+                    <li><strong>C)</strong> A tradição literária é mencionada como exemplo, mas não é o foco da reflexão.</li>
+                    <li><strong>D)</strong> O texto não aborda necessidade de ampliar vocabulário dos leitores.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>90. (ENEM 2024) E discorrer historicamente sobre a origem e as causas dessa cultura. E aprendizagem da lingua portuguesa pelos indígenas.</h3>
+            <p>O texto apresenta uma concepção de educação escolar que valoriza a:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">padronização linguística.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">exclusão cultural.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">transmissão de saberes tradicionais.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">imposição de valores hegemônicos.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">representação da pluralidade linguística de seu país.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto menciona a aprendizagem da língua portuguesa pelos indígenas em conjunto com a valorização de sua cultura, indicando uma concepção de educação que respeita e valoriza a diversidade linguística brasileira.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não defende padronização linguística, mas valorização da diversidade.</li>
+                    <li><strong>B)</strong> Não há exclusão cultural, mas sim inclusão e valorização.</li>
+                    <li><strong>C)</strong> Embora mencione cultura, o foco é a pluralidade linguística, não apenas transmissão de saberes.</li>
+                    <li><strong>D)</strong> O texto não apresenta imposição de valores, mas valorização da diversidade.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn" id="history-prev-btn"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="btn" id="history-next-btn">Próxima <i class="fas fa-arrow-right"></i></button>
+            <button class="btn btn-secondary" id="history-finish-btn" style="display: none;">Finalizar <i class="fas fa-check"></i></button>
+        </div>
+    </div>
+
+    <!-- Geografia -->
+    <div class="quiz-container" id="geography-quiz">
+        <div class="back-button" onclick="backToSubjects()">
+            <i class="fas fa-arrow-left"></i> Voltar às áreas
+        </div>
+        <div class="subject-header">Geografia</div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="geography-progress-bar"></div>
+            </div>
+            <div class="progress-text" id="geography-progress-text">Questão 1 de 8</div>
+        </div>
+        
+        <div class="question">
+            <h3>47. (ENEM 2024) Tal qual num exército, não se compreende um efetivo composto apenas de oficiais. Também na saúde pública, os funcionários técnicos graduados necessitam ser assistidos por auxiliares em número suficiente e com preparo adequado, constituído pelas enfermeiras de saúde pública, educadoras ou visitadoras sanitárias, técnicos de laboratório, inspetores ou guardas etc., para não falarmos no pessoal burocrático, não especializado.</h3>
+            <p>De acordo com o texto, o território torna-se cada vez mais dotado de objetos com a finalidade de intensificar a:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">desindustrialização da economia.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">desregulamentação do mercado.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">concentração da produção.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">distribuição de renda.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">dinamização dos fluxos.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto descreve como a organização territorial da saúde pública requer uma estrutura hierárquica de funcionários que trabalham em conjunto. Isso reflete a tendência de dinamização dos fluxos de pessoas, informações e serviços no espaço geográfico moderno.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não menciona desindustrialização, mas sim organização de serviços.</li>
+                    <li><strong>B)</strong> Não há menção a desregulamentação do mercado.</li>
+                    <li><strong>C)</strong> O texto não discute concentração da produção industrial.</li>
+                    <li><strong>D)</strong> Embora envolva recursos, o foco não é distribuição de renda.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>52. (ENEM 2024) As enchentes podem ser classificadas quanto à sua velocidade de ocorrência. As enchentes graduais são aquelas que se desenvolvem lentamente, geralmente em decorrência de chuvas contínuas e prolongadas. Já as enchentes bruscas são aquelas que ocorrem de forma repentina, em decorrência de chuvas intensas e localizadas, ou do rompimento de barragens.</h3>
+            <p>A diferença entre os tipos de enchentes apresentados no texto está relacionada à:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">duração do período chuvoso.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">intensidade da precipitação.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">extensão da área atingida.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="true">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">velocidade de manifestação.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">profundidade do lençol freático.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto classifica as enchentes com base na velocidade com que se manifestam: graduais (lentas) e bruscas (repentinas), sendo essa a principal diferença entre os dois tipos.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> Embora envolva tempo, o foco é a velocidade de manifestação, não duração do período.</li>
+                    <li><strong>B)</strong> A intensidade pode variar, mas o critério de classificação é a velocidade.</li>
+                    <li><strong>C)</strong> O texto não menciona extensão da área atingida como critério de classificação.</li>
+                    <li><strong>E)</strong> A profundidade do lençol freático não é mencionada no texto.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>61. (ENEM 2024) Uma fábrica na qual os operários fossem, efetiva e integralmente, simples peças de máquinas executando cegamente as ordens da direção pararia em quinze minutos.</h3>
+            <p>A crítica formulada no texto refere-se à seguinte característica do modelo de produção fordista:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="true">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Rigidez da linha de montagem.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Qualificação profissional elevada.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Controle centralizado da informação.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Padronização dos bens de consumo.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">Flexibilização dos processos produtivos.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto critica a rigidez do modelo fordista, onde os trabalhadores eram reduzidos a meras peças de máquinas, executando tarefas repetitivas e padronizadas na linha de montagem.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>B)</strong> O fordismo não exigia qualificação profissional elevada dos operários.</li>
+                    <li><strong>C)</strong> Embora haja controle, o texto foca na rigidez da linha de montagem.</li>
+                    <li><strong>D)</strong> A padronização é uma característica, mas não o foco da crítica.</li>
+                    <li><strong>E)</strong> O fordismo era rígido, não flexível.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>71. (ENEM 2024) EVERs, H. et al. Soluções baseadas na natureza para adaptação em cidades. Disponível em: www.wribrasil.org.br. Acesso em: 19 out. 2023 (adaptado).</h3>
+            <p>Qual medida atenua os problemas abordados no texto?</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Criação de faixas sinalizadoras.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Incineração de resíduos sólidos.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="true">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Implantação de parques públicos.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Verticalização de espaços centrais.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">Construção de estacionamentos privados.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>Soluções baseadas na natureza para adaptação em cidades incluem a criação de espaços verdes como parques públicos, que ajudam a mitigar problemas urbanos como ilhas de calor, enchentes e poluição do ar. Essas soluções utilizam elementos naturais para melhorar a qualidade de vida urbana.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> Faixas sinalizadoras são soluções de trânsito, não baseadas na natureza.</li>
+                    <li><strong>B)</strong> Incineração de resíduos é uma solução tecnológica, não natural.</li>
+                    <li><strong>D)</strong> Verticalização é uma solução arquitetônica, não baseada na natureza.</li>
+                    <li><strong>E)</strong> Estacionamentos privados não são soluções baseadas na natureza.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>86. (ENEM 2024) Disponível em: https://earth.google.com. Acesso em: 13 out. 2023. Disponível em: https://earth.google.com. Acesso em: 13 out. 2023.</h3>
+            <p>A comparação entre as imagens de satélite indica a ocorrência de um processo de:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">conservação de lugares afetivos.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">aumento de áreas desertificadas.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">redefinição de fronteiras nacionais.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="true">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">artificialização do espaço geográfico.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">preservação da biodiversidade.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A comparação entre imagens de satélite ao longo do tempo permite identificar transformações no espaço geográfico, como a urbanização e a modificação de ambientes naturais, caracterizando o processo de artificialização do espaço.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não menciona conservação de lugares afetivos.</li>
+                    <li><strong>B)</strong> Não há menção específica ao aumento de áreas desertificadas.</li>
+                    <li><strong>C)</strong> O texto não discute redefinição de fronteiras nacionais.</li>
+                    <li><strong>E)</strong> A preservação da biodiversidade não é o foco da análise por meio de imagens de satélite.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>64. (ENEM 2024) Uma equipe de pesquisadores da Universidade de Hertfordshire colocou uma folha de papel fotográfico em uma lata com um pequeno orifício, criando assim uma câmera pinhole de baixa tecnologia. Porém, a lata foi esquecida em um telescópio no observatório da universidade. Esse projeto esquecido acabou revelando a foto do pôr do sol de maior exposição já tirada. (SANTOS, A. Disponível em: https://socientifica.com.br. Acesso em: 13 nov. 2021 - adaptado.) Representação de 2 953 arcos de luz cruzando o céu, registrando o nascer e o pôr do sol ao longo de oito anos.</h3>
+            <p>O experimento realizado por Regina Valkenborgh resultou no entendimento de que a:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">técnica fotográfica alternativa limita o registro de imagens.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">apreciação da natureza depende de registro fotográfico.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">criatividade artística decorre do conhecimento científico.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">câmera de criação caseira tem valor tecnológico.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">produção artística pode ser resultado do acaso.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto destaca que o experimento foi resultado de um esquecimento, ou seja, do acaso, que levou à criação de uma fotografia inusitada. Isso demonstra como a produção artística pode surgir de situações inesperadas.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> A técnica alternativa resultou em uma fotografia notável, não limitante.</li>
+                    <li><strong>B)</strong> O texto não discute apreciação da natureza dependente de registros.</li>
+                    <li><strong>C)</strong> Não há menção à relação entre criatividade artística e conhecimento científico.</li>
+                    <li><strong>D)</strong> Embora a câmera seja caseira, o foco é o resultado inesperado, não seu valor tecnológico.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>50. (ENEM 2024) A imigração asiática para o Brasil ocorreu em três momentos distintos: a primeira leva foi composta por trabalhadores japoneses que chegaram em 1908, substituindo os escravizados africanos nas lavouras de café de São Paulo; a segunda leva ocorreu entre 1950 e 1960, quando os japoneses já estabelecidos no Brasil trouxeram familiares diretamente do Japão; a terceira leva ocorreu entre 1970 e 1980, quando jovens japoneses vieram ao Brasil em busca de oportunidades de trabalho e estudo.</h3>
+            <p>A imigração asiática para o Brasil, conforme apresentada no texto, concentrou-se inicialmente em:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Planícies costeiras.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Bacias continentais.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Zonas de subducção.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Áreas de denudação.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">Vertentes escarpadas.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A imigração japonesa concentrou-se inicialmente nas regiões cafeicultoras de São Paulo, que apresentam relevo acidentado com vertentes escarpadas, característico da região serrana paulista onde se desenvolveu a cafeicultura.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> As áreas costeiras não eram as principais regiões de cultivo de café.</li>
+                    <li><strong>B)</strong> Bacias continentais referem-se a grandes depressões, não ao relevo específico das regiões cafeicultoras.</li>
+                    <li><strong>C)</strong> Zonas de subducção são áreas geológicas de convergência de placas tectônicas, não relacionadas à imigração.</li>
+                    <li><strong>D)</strong> Áreas de denudação referem-se a processos erosivos, não ao tipo de relevo onde se estabeleceram os cafezais.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>69. (ENEM 2024) Expressões e termos utilizados no Amazonas são retratados em livro e em camisetas. Em novembro de 2023, uma professora indígena recebeu uma missão: verter as regras de um jogo de tabuleiro infantil do português para o tukano, sua língua nativa. Com vinte anos de experiência como professora de línguas em Taracuá, no Amazonas, ela já se dedicava à tradução havia tempos. O trabalho ficou mais fácil graças a um aplicativo lançado no ano anterior: com o Linklado em seu computador, ela traduziu as sete páginas das instruções do jogo em dois dias. Sem esse recurso, a tarefa seria bem mais trabalhosa. Antes dele, diz a professora, as transcrições de línguas indígenas exigiam o esforço quase manual de produzir diacríticos (acentos gráficos) e letras que não constam no teclado de aplicativos de mensagens ou programas de texto. Para a pesquisadora do Instituto Nacional de Pesquisas da Amazônia (Inpa), idealizadora do aplicativo, o Linklado representa uma revolução. O programa não restringe combinações de acentos, e isso poderá facilitar a criação de representações gráficas para fonemas que ainda não têm forma escrita. "Eu mirei em uma dor e atingimos várias outras", diz. "O Linklado possibilita que o Brasil reconheça a sua diversidade linguística", afirma uma antropóloga que é coordenadora do Grupo de Trabalho em Documentação Linguística da Sociedade Brasileira de Computação.</h3>
+            <p>O texto apresenta uma concepção de educação escolar que valoriza a:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">padronização linguística.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">exclusão cultural.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">transmissão de saberes tradicionais.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">imposição de valores hegemônicos.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">representação da pluralidade linguística de seu país.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto destaca a importância de preservar e valorizar as línguas indígenas por meio de ferramentas tecnológicas que facilitam sua escrita e uso. Isso demonstra uma concepção de educação que valoriza a pluralidade linguística brasileira, respeitando e promovendo as diferentes línguas que compõem o país.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não defende padronização linguística, mas valorização da diversidade.</li>
+                    <li><strong>B)</strong> Não há exclusão cultural, mas sim inclusão e valorização.</li>
+                    <li><strong>C)</strong> Embora mencione cultura, o foco é a pluralidade linguística, não apenas transmissão de saberes.</li>
+                    <li><strong>D)</strong> O texto não apresenta imposição de valores, mas valorização da diversidade.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn" id="geography-prev-btn"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="btn" id="geography-next-btn">Próxima <i class="fas fa-arrow-right"></i></button>
+            <button class="btn btn-secondary" id="geography-finish-btn" style="display: none;">Finalizar <i class="fas fa-check"></i></button>
+        </div>
+    </div>
+
+    <!-- Filosofia -->
+    <div class="quiz-container" id="philosophy-quiz">
+        <div class="back-button" onclick="backToSubjects()">
+            <i class="fas fa-arrow-left"></i> Voltar às áreas
+        </div>
+        <div class="subject-header">Filosofia</div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="philosophy-progress-bar"></div>
+            </div>
+            <div class="progress-text" id="philosophy-progress-text">Questão 1 de 6</div>
+        </div>
+        
+        <div class="question">
+            <h3>46. (ENEM 2024) Atribuo a causa desse florescimento estéril a um sistema de educação falso, extraído de livros sobre o assunto escrito por homens que, ao considerar as mulheres mais como fêmeas do que como criaturas humanas, estão mais ansiosos em torná-las damas sedutoras do que esposas afetuosas e mães racionais. O entendimento do sexo feminino tem sido tão distorcido por essa homenagem ilusória de que as mulheres civilizadas de nosso século, com raras exceções, anseiam apenas inspirar amor, quando deveriam nutrir uma ambição mais nobre e exigir respeito por suas capacidades e virtudes.</h3>
+            <p>Nesse texto, escrito no século XVIII, a autora reivindica para as mulheres a:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">recuperação de sua participação política.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">equiparação de ganhos salariais.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="true">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">valorização de seu papel social.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">distinção de padrões biológicos.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">ocupação de cargos públicos.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A autora critica a visão reducionista das mulheres como meras "fêmeas" e defende que elas deveriam ser valorizadas por suas capacidades e virtudes, não apenas por sua aparência ou função reprodutiva. Isso representa uma reivindicação pela valorização do papel social da mulher além dos estereótipos da época.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não menciona participação política, que era uma questão muito mais restrita na época.</li>
+                    <li><strong>B)</strong> A igualdade salarial não é abordada no texto, que foca mais na educação e percepção social.</li>
+                    <li><strong>D)</strong> O texto não discute diferenças biológicas entre os sexos.</li>
+                    <li><strong>E)</strong> Cargos públicos não são mencionados, sendo uma preocupação mais contemporânea.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>55. (ENEM 2024) O moralidade não deve ser baseada nas consequências das ações, mas na intenção que as motiva. Uma ação é moralmente correta quando é realizada por dever, e não por inclinação ou por medo das consequências. O valor moral de uma ação não depende do resultado que produz, mas da máxima segundo a qual ela foi realizada.</h3>
+            <p>O princípio ético apresentado no texto, que fundamenta a moralidade na intenção e no dever, se traduz pela seguinte formulação teórica:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Doutrina teleológica.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="true">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Imperativo categórico.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Pensamento utilitarista.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Secularização inautêntica.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">Raciocínio consequencialista.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto apresenta a ética kantiana, baseada no conceito de dever e na intenção da ação, independentemente das consequências. Isso caracteriza o imperativo categórico, conceito central da filosofia moral de Immanuel Kant, que afirma que uma ação é moralmente correta quando é feita por dever e pode ser universalizada.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> A doutrina teleológica baseia-se nas consequências das ações, o oposto do que o texto defende.</li>
+                    <li><strong>C)</strong> O utilitarismo também se baseia nas consequências, não na intenção.</li>
+                    <li><strong>D)</strong> Secularização inautêntica não é um princípio ético relevante neste contexto.</li>
+                    <li><strong>E)</strong> O consequencialismo é o oposto da ética kantiana apresentada no texto.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>56. (ENEM 2024) — Se eu não me engano, o raciocínio de meu amigo é o seguinte: sendo o crime de lesa-humanidade um conceito novo, não poderia ser aplicado retroativamente. Mas, se me permite uma objeção, o conceito pode ser novo, mas o crime é antigo. E a justiça deve julgar os crimes, não os conceitos.</h3>
+            <p>Qual tipo de raciocínio corresponde ao padrão de pensamento exibido pelo personagem do texto?</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Prático, porque se baseia na aplicação imediata de normas jurídicas.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Absoluto, porque considera os conceitos como verdades imutáveis.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Indutivo, porque parte de casos particulares para chegar a uma conclusão geral.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Dialético, porque busca conciliar posições opostas para encontrar uma solução.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">Dedutivo, porque parte de princípios gerais para aplicá-los a casos específicos.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O personagem parte de um princípio geral (a justiça deve julgar crimes, não conceitos) para aplicá-lo ao caso específico (o crime de lesa-humanidade), caracterizando um raciocínio dedutivo.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O raciocínio não é meramente prático, mas teórico e baseado em princípios.</li>
+                    <li><strong>B)</strong> O personagem não considera os conceitos como verdades imutáveis, mas questiona sua aplicação retroativa.</li>
+                    <li><strong>C)</strong> O raciocínio não parte de casos particulares para generalizações.</li>
+                    <li><strong>D)</strong> Embora haja objeção, o foco não é conciliar posições opostas, mas aplicar um princípio.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>58. (ENEM 2024) Toda nossa investigação concerne unicamente à explicação dos fenômenos da natureza. E, como todas as coisas que existem são compostas de partes minúsculas, é suficiente explicar as propriedades e movimentos dessas partes para compreendermos todas as propriedades dos corpos compostos. Pois todas as qualidades sensíveis resultam necessariamente dos movimentos, tamanhos e disposições das partículas invisíveis.</h3>
+            <p>Ao comparar os textos, conclui-se que eles apresentam posicionamentos filosóficos divergentes com relação ao:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">estatuto epistemológico da linguagem.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">alicerce estruturante da moralidade.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">conteúdo essencial da metafísica.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="true">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">princípio constitutivo da ontologia.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">domínio reflexivo da estética.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto apresenta uma visão mecanicista da natureza, onde tudo pode ser explicado pelo movimento de partículas materiais. Isso se opõe a visões que consideram a experiência sensível como fonte de conhecimento, tratando de questões ontológicas (sobre a natureza da realidade).</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não discute especificamente o estatuto epistemológico da linguagem.</li>
+                    <li><strong>B)</strong> A moralidade não é o foco central do texto apresentado.</li>
+                    <li><strong>C)</strong> O conteúdo essencial da metafísica não é o tema principal da comparação.</li>
+                    <li><strong>E)</strong> A estética não é abordada no texto comparativo.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>59. (ENEM 2024) Mas não poderia vê-lo de novo, e me ocorreu que a ambição voraz dos seres humanos nunca é saciada quando os sonhos são realizados, porque há sempre a sensação de que tudo poderia ter sido feito melhor e ser feito outra vez.</h3>
+            <p>O texto apresenta uma reflexão da personagem acerca de um problema característico da filosofia contemporânea, que trata da(s):</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">implicações éticas.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="true">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">finitude humana.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">limitações da linguagem.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">pressuposição existencial.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">objetividade do conhecimento.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A reflexão sobre a insatisfação humana mesmo após a realização dos sonhos aborda a finitude humana - a consciência de que nossas realizações nunca são completas ou definitivas. Este é um tema central na filosofia contemporânea, especialmente nas reflexões existencialistas sobre a condição humana.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não discute especificamente implicações éticas das ações.</li>
+                    <li><strong>C)</strong> As limitações da linguagem não são o foco da reflexão apresentada.</li>
+                    <li><strong>D)</strong> Embora existencial, o foco é especificamente a finitude, não pressuposições existenciais gerais.</li>
+                    <li><strong>E)</strong> A objetividade do conhecimento não é abordada no texto.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>62. (ENEM 2024) O empirismo moderno foi, em grande parte, condicionado por dois dogmas: a crença na distinção fundamental entre verdades lógicas e empíricas, e a suposição de que cada enunciado significativo é equivalente a um enunciado lógico construível exclusivamente com termos que se referem à experiência imediata.</h3>
+            <p>A crítica formulada no texto refere-se à:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">validade da indução como método científico.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="true">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">possibilidade de reduzir todos os conceitos a dados sensoriais.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">distinção entre linguagem formal e linguagem natural.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">existência de proposições sintéticas a priori.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">necessidade de fundamentar a matemática na lógica.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto critica a tentativa do empirismo de reduzir todos os conceitos significativos a dados sensoriais imediatos, apontando essa como uma limitação da corrente filosófica.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não discute especificamente a validade da indução como método.</li>
+                    <li><strong>C)</strong> A distinção entre linguagens não é o foco da crítica apresentada.</li>
+                    <li><strong>D)</strong> As proposições sintéticas a priori são uma questão kantiana, não o foco do texto.</li>
+                    <li><strong>E)</strong> A fundamentação da matemática na lógica não é abordada no texto.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn" id="philosophy-prev-btn"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="btn" id="philosophy-next-btn">Próxima <i class="fas fa-arrow-right"></i></button>
+            <button class="btn btn-secondary" id="philosophy-finish-btn" style="display: none;">Finalizar <i class="fas fa-check"></i></button>
+        </div>
+    </div>
+
+    <!-- Sociologia -->
+    <div class="quiz-container" id="sociology-quiz">
+        <div class="back-button" onclick="backToSubjects()">
+            <i class="fas fa-arrow-left"></i> Voltar às áreas
+        </div>
+        <div class="subject-header">Sociologia</div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="sociology-progress-bar"></div>
+            </div>
+            <div class="progress-text" id="sociology-progress-text">Questão 1 de 13</div>
+        </div>
+        
+        <div class="question">
+            <h3>51. (ENEM 2024) O movimento identitário norte-americano, conhecido como Black Lives Matter (BLM), surgiu em 2013 como resposta às mortes de jovens negros pelas forças policiais. O movimento reivindica mudanças estruturais no sistema de justiça criminal norte-americano, denunciando o racismo institucional e a violência policial contra a população negra. O BLM busca ampliar o debate sobre a desigualdade racial e promover ações concretas para combater o preconceito e a discriminação.</h3>
+            <p>A reivindicação do movimento norte-americano apresentado no texto consiste na necessidade de:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="true">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">manter a conquista de direitos sociais.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">integrar a diversidade do grupo identitário.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">priorizar a preservação de culturas africanas.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">defender a adoção de valores supremacistas.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">permitir a permanência do modelo androcêntrico.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O movimento BLM busca manter e ampliar os direitos sociais da população negra, combatendo o racismo estrutural e a violência policial, o que representa uma luta pela manutenção e conquista de direitos sociais.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>B)</strong> O texto não menciona integração de diversidade identitária.</li>
+                    <li><strong>C)</strong> A preservação de culturas africanas não é o foco principal do movimento descrito.</li>
+                    <li><strong>D)</strong> O BLM combate o supremacismo, não o defende.</li>
+                    <li><strong>E)</strong> O modelo androcêntrico não é mencionado no texto.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>53. (ENEM 2024) Os grupos dominantes são beneficiados em termos de acesso a recursos e oportunidades, enquanto os grupos subordinados enfrentam barreiras e discriminações. Essa dinâmica social perpetua desigualdades e limita a mobilidade social de determinados segmentos da população. A manutenção dessas posições hierárquicas depende de mecanismos de legitimação que naturalizam as diferenças e apresentam a ordem social como justa e meritocrática.</h3>
+            <p>A crítica formulada no texto refere-se à:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">flexibilização das relações de trabalho.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">democratização do acesso à educação.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="true">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">legitimação das desigualdades sociais.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">valorização da diversidade cultural.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">ampliação da participação política.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto critica como as desigualdades sociais são legitimadas e naturalizadas por mecanismos que apresentam a ordem social como justa, quando na verdade ela beneficia grupos dominantes em detrimento dos subordinados. Este é um conceito central na sociologia crítica.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não discute especificamente flexibilização das relações de trabalho.</li>
+                    <li><strong>B)</strong> Embora a educação seja importante, o foco é a legitimação das desigualdades.</li>
+                    <li><strong>D)</strong> O texto não valoriza a diversidade cultural, mas critica as desigualdades.</li>
+                    <li><strong>E)</strong> A ampliação da participação política não é o foco da crítica apresentada.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>57. (ENEM 2024) A pressão constante para obter resultados, a exposição midiática, a falta de privacidade e a cobrança por desempenho afetam o equilíbrio psicológico dos atletas. Estudos mostram que atletas de alto rendimento apresentam índices preocupantes de ansiedade, depressão e transtornos alimentares. A cultura do esporte de alta performance, que valoriza a vitória acima de tudo, contribui para esse quadro de sofrimento psíquico.</h3>
+            <p>As causas do desequilíbrio na saúde mental apontadas no texto estão relacionadas às:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">nacionalidades diversificadas dos atletas participantes das competições internacionais.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">modalidades esportivas distintas que exigem diferentes níveis de habilidade motora.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">faixas etárias aproximadas dos praticantes de determinadas categorias esportivas.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">representações heroicas dos esportistas nas campanhas publicitárias das marcas.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">pressões constantes para alcançar resultados e manter a imagem pública idealizada.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto identifica claramente que o desequilíbrio na saúde mental dos atletas está relacionado às pressões externas constantes por resultados e à necessidade de manter uma imagem pública idealizada, características da cultura do esporte de alta performance.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> As nacionalidades dos atletas não são mencionadas como causa dos problemas de saúde mental.</li>
+                    <li><strong>B)</strong> O texto não relaciona modalidades esportivas distintas com os problemas psicológicos.</li>
+                    <li><strong>C)</strong> Faixas etárias não são apontadas como fator relevante no texto.</li>
+                    <li><strong>D)</strong> Embora mencione exposição midiática, o foco é nas pressões por resultados e imagem.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>60. (ENEM 2024) O Comitê Olímpico Internacional anunciou a inclusão do breakdance como modalidade dos Jogos Olímpicos de Paris 2024. A decisão faz parte de uma estratégia para modernizar o programa olímpico e atrair novos públicos, especialmente os mais jovens. A inclusão de esportes urbanos como o breakdance, o skate e o parkour demonstra a preocupação do COI em manter os Jogos Olímpicos relevantes para as novas gerações.</h3>
+            <p>A mudança no programa olímpico mencionada no texto mostra que o esporte está se:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">aproximando da aventura.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">mantendo em sua forma padrão.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">tornando uma forma de dança.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">afastando de elementos culturais.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">adaptando às demandas do seu tempo.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A inclusão de esportes urbanos como o breakdance demonstra que o COI está adaptando os Jogos Olímpicos às novas tendências culturais e às preferências das novas gerações, mantendo-os relevantes no contexto contemporâneo.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não menciona aproximação com aventura como motivação.</li>
+                    <li><strong>B)</strong> O texto demonstra mudança, não manutenção da forma padrão.</li>
+                    <li><strong>C)</strong> Embora o breakdance envolva movimento, o foco é a adaptação cultural, não transformação em dança.</li>
+                    <li><strong>D)</strong> O texto mostra integração de elementos culturais, não afastamento.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>63. (ENEM 2024) Memes e fake news: o impacto na educação das crianças. Letramento político e midiático é um desafio intergeracional. Em tempos de notícias falsas, de imagens manipuladas e de memes sendo usados como triunfo da verdade de cada um, checagem de informação e interpretação de texto acabam se tornando moedas valiosas. (Disponível em: https://lunetas.com.br. Acesso em: 15 jan. 2024 - adaptado.)</h3>
+            <p>Ao abordar a relação dos memes com a educação, a reportagem sustenta uma crítica à:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">falta de fiscalização no uso de aplicativos de mensagens por crianças.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="true">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">divulgação de informação manipulada em postagens virtuais.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">dificuldade de compreensão dos códigos digitais pelos adultos.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">ausência de acesso à internet nas escolas públicas.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">predominância de conteúdos de entretenimento nas redes sociais.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto critica a disseminação de informações falsas e manipuladas por meio de memes e redes sociais, destacando o desafio do letramento midiático na educação.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não discute fiscalização de uso de aplicativos por crianças.</li>
+                    <li><strong>C)</strong> A dificuldade dos adultos não é o foco da crítica apresentada.</li>
+                    <li><strong>D)</strong> O acesso à internet nas escolas não é mencionado no texto.</li>
+                    <li><strong>E)</strong> Embora mencione redes sociais, o foco é a informação manipulada, não o entretenimento.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>66. (ENEM 2024) Telemedicina é para todos, mas nem todos estão preparados. O avanço tecnológico tem transformado a maneira como os serviços de saúde são prestados. A telemedicina, que permite consultas médicas à distância por meio de videoconferência, tem se tornado cada vez mais comum. No entanto, apesar dos benefícios, como o acesso facilitado a especialistas e a redução de deslocamentos, muitos pacientes ainda enfrentam dificuldades para utilizar essa modalidade de atendimento. A falta de familiaridade com a tecnologia, a dificuldade de acesso à internet e a preferência por consultas presenciais são alguns dos fatores que limitam a adoção da telemedicina por parte da população.</h3>
+            <p>A crítica formulada no texto refere-se à:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">insuficiência de profissionais especializados em tecnologia médica.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="true">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">desigualdade no acesso aos recursos tecnológicos necessários.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">ineficiência dos sistemas de saúde na implementação de novas práticas.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">resistência dos médicos em adotar novas formas de atendimento.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">precarização da qualidade do atendimento médico oferecido.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto destaca que nem todos têm acesso igualitário à tecnologia necessária para a telemedicina, evidenciando uma desigualdade no acesso aos recursos tecnológicos.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> A insuficiência de profissionais especializados não é mencionada como problema.</li>
+                    <li><strong>C)</strong> A ineficiência dos sistemas de saúde não é o foco da crítica.</li>
+                    <li><strong>D)</strong> A resistência dos médicos não é apontada como fator limitante.</li>
+                    <li><strong>E)</strong> O texto não critica a precarização da qualidade do atendimento em si.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>74. (ENEM 2024) História afro-brasileira nas escolas: professoras comentam avanços e dificuldades. Entrevista com professoras que atuam na educação básica revela que, apesar dos avanços na inclusão da história afro-brasileira no currículo escolar, ainda persistem dificuldades na sua implementação efetiva. Muitos professores relatam a falta de material didático adequado, formação específica e apoio institucional para abordar adequadamente os temas relacionados à cultura afro-brasileira e aos povos indígenas.</h3>
+            <p>A crítica formulada no texto refere-se à:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">ausência de políticas públicas voltadas à educação indígena.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">resistência dos professores em incluir temas transversais no currículo.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="true">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">insuficiência de recursos materiais e humanos para a educação inclusiva.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">desconexão entre teoria pedagógica e prática educativa nas escolas.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">limitação do tempo curricular para abordagem de temas diversificados.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto destaca especificamente a falta de material didático adequado, formação específica e apoio institucional como dificuldades para a implementação da história afro-brasileira, caracterizando uma insuficiência de recursos materiais e humanos.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto menciona educação indígena, mas o foco é a insuficiência de recursos.</li>
+                    <li><strong>B)</strong> Não há menção à resistência dos professores em incluir temas.</li>
+                    <li><strong>D)</strong> A desconexão entre teoria e prática não é o foco da crítica.</li>
+                    <li><strong>E)</strong> A limitação de tempo curricular não é mencionada no texto.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>76. (ENEM 2024) O câncer de mama é o tipo de câncer mais comum entre as mulheres brasileiras, com exceção do câncer de pele não melanoma. Estima-se que, a cada ano, cerca de 66 mil mulheres sejam diagnosticadas com a doença no país. A detecção precoce é fundamental para o sucesso do tratamento, aumentando significativamente as chances de cura. Apesar dos avanços no diagnóstico e tratamento, ainda persistem mitos e preconceitos em relação à doença, o que pode atrasar a busca por cuidados médicos adequados.</h3>
+            <p>A preocupação central do texto está relacionada às:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">campanhas de vacinação.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">índice de crescimento de casos.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">exames para diagnóstico do tumor.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">mitos a respeito da herança genética.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">período de campanhas de conscientização.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto menciona a persistência de mitos e preconceitos em relação à doença, que podem atrasar a busca por cuidados médicos adequados, destacando a importância das campanhas de conscientização para combater essas questões.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não menciona campanhas de vacinação.</li>
+                    <li><strong>B)</strong> Embora mencione o número de casos, não é a preocupação central.</li>
+                    <li><strong>C)</strong> Os exames são importantes, mas o foco é a conscientização sobre mitos e preconceitos.</li>
+                    <li><strong>D)</strong> A herança genética não é o tema central abordado.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>78. (ENEM 2024) Já ouvi gente falando que o podcast é o renascimento do rádio. O rádio é genial, uma mídia imorredoura, mas podcast não tem nada a ver com ele. O podcast é um tipo de mídia novo, que permite que qualquer pessoa crie conteúdo e alcance um público global. A democratização da produção audiovisual é uma das características mais marcantes do podcast. Qualquer pessoa com um smartphone e uma ideia pode criar um podcast e compartilhar conhecimento, entretenimento ou arte com o mundo.</h3>
+            <p>A crítica formulada no texto refere-se à:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">comparação entre mídias distintas sem considerar suas especificidades.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">valorização excessiva da tecnologia em detrimento do conteúdo.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">dificuldade de acesso à produção audiovisual por parte do público.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">padronização dos formatos de entretenimento nas mídias contemporâneas.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="true">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">superficialidade dos conteúdos produzidos nas plataformas digitais.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto critica a visão simplificada de que o podcast é apenas um "renascimento do rádio", ignorando suas especificidades e potencialidades como nova forma de mídia que democratiza a produção de conteúdo.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> Embora haja comparação, o foco é a superficialidade da visão apresentada.</li>
+                    <li><strong>B)</strong> O texto não critica valorização excessiva da tecnologia.</li>
+                    <li><strong>C)</strong> A dificuldade de acesso não é mencionada como problema.</li>
+                    <li><strong>D)</strong> A padronização não é o foco da crítica apresentada.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>79. (ENEM 2024) "As novelas brasileiras foram as primeiras a aparecer na televisão brasileira, em 1951, com 'O direito de nascer', de Nelson Rodrigues. Desde então, as novelas se tornaram um dos principais veículos de entretenimento e formação cultural do país. Através de suas histórias, as novelas retratam costumes, valores e conflitos sociais, exercendo uma influência significativa na formação da identidade nacional. Ao longo dos anos, a linguagem das novelas evoluiu, incorporando novas tecnologias e abordagens narrativas, mas sua função de espelho da sociedade brasileira permanece."</h3>
+            <p>A importância das novelas brasileiras para a cultura nacional está relacionada à:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">valorização da produção audiovisual independente.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">crítica aos modelos de comportamento impostos pela mídia.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="true">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">representação da diversidade cultural brasileira.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">promoção do turismo nas regiões onde são filmadas.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">preservação das tradições orais da cultura popular.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto destaca que as novelas retratam costumes, valores e conflitos sociais brasileiros, exercendo influência na formação da identidade nacional, o que caracteriza a representação da diversidade cultural brasileira.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não menciona especificamente produção audiovisual independente.</li>
+                    <li><strong>B)</strong> Embora possam criticar modelos, o foco é a representação da diversidade.</li>
+                    <li><strong>D)</strong> A promoção do turismo não é mencionada no texto.</li>
+                    <li><strong>E)</strong> As tradições orais não são o foco principal da importância das novelas.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>83. (ENEM 2024) Cap. XLVIII / Terpsícore — Vais dançar hoje? — Creio que sim: mas não sei ainda que valsas... — Não sabes ainda que valsas! Há três meses que se ensaiam as danças do baile. Tens tempo de sobra. — Sim, mas há valsas novas, valsas do momento, que ainda não foram ensaiadas. Quero aprender as valsas do momento. (CARMO, J. do. Memórias de um sargento de milícias. São Paulo: Ática, 1984.)</h3>
+            <p>A preocupação da personagem em aprender "as valsas do momento" revela uma atitude de:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">conformismo com as tradições sociais estabelecidas.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">resistência às mudanças nos padrões de comportamento.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="true">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">busca por distinção social por meio da atualização cultural.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">desprezo pelas práticas artísticas consideradas populares.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">rejeição dos valores burgueses dominantes na sociedade.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A personagem demonstra interesse em aprender as "valsas do momento", ou seja, as mais recentes e populares, indicando uma preocupação com a atualização cultural como forma de obter distinção social.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> A personagem não demonstra conformismo, mas busca atualização.</li>
+                    <li><strong>B)</strong> Não há resistência às mudanças, mas sim interesse nelas.</li>
+                    <li><strong>D)</strong> O texto não indica desprezo por práticas populares.</li>
+                    <li><strong>E)</strong> A rejeição de valores burgueses não é mencionada no texto.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>89. (ENEM 2024) O Conselho de Segurança da Organização das Nações Unidas (ONU) é, junto com a Assembleia-Geral, o principal órgão deliberativo da organização. É composto por 15 membros, sendo cinco membros permanentes (Brasil, China, França, Reino Unido e Estados Unidos) e dez membros não permanentes eleitos pela Assembleia-Geral por dois anos. Os membros permanentes possuem direito de veto sobre qualquer decisão do Conselho.</h3>
+            <p>A composição e o funcionamento do organismo internacional apresentados revelam a seguinte característica das relações internacionais entre os países-membros:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Igualdade militar.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="true">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Assimetria política.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="false">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Consenso multipolar.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Equilíbrio estratégico.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">Soberania compartilhada.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>A existência de membros permanentes com direito de veto demonstra uma assimetria política, onde alguns países possuem poderes especiais em relação aos demais. Essa estrutura reflete o desequilíbrio de poder que persiste nas relações internacionais desde a criação da ONU após a Segunda Guerra Mundial.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> O texto não discute igualdade militar entre os países.</li>
+                    <li><strong>C)</strong> Não há consenso multipolar, mas sim dominação de alguns países.</li>
+                    <li><strong>D)</strong> O equilíbrio estratégico não é evidenciado pela estrutura assimétrica.</li>
+                    <li><strong>E)</strong> A soberania não é compartilhada, mas sim exercida de forma desigual.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>67. (ENEM 2024) As capas dos folhetos de cordel, já então ilustradas por postais fotográficos, desenhos ou fotogramas de novelas e filmes, passaram a circular com maior frequência nas feiras e mercados do Nordeste brasileiro. Essa nova estratégia editorial visava atrair um público mais amplo e diversificado, aproveitando a popularidade das imagens em movimento na cultura contemporânea.</h3>
+            <p>A mudança na forma de divulgação do cordel mencionada no texto indica uma:</p>
+            <div class="options">
+                <div class="option" data-value="a" data-correct="false">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">valorização da tradição oral como forma de preservação cultural.</div>
+                </div>
+                <div class="option" data-value="b" data-correct="false">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">resistência à modernização dos meios de comunicação popular.</div>
+                </div>
+                <div class="option" data-value="c" data-correct="true">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">adaptação da cultura popular às novas tecnologias de imagem.</div>
+                </div>
+                <div class="option" data-value="d" data-correct="false">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">crítica ao consumismo exacerbado da sociedade contemporânea.</div>
+                </div>
+                <div class="option" data-value="e" data-correct="false">
+                    <div class="option-letter">E</div>
+                    <div class="option-text">preocupação com a perda da identidade cultural nordestina.</div>
+                </div>
+            </div>
+            <div class="justification">
+                <h4>Justificativa:</h4>
+                <p>O texto mostra como o cordel, forma tradicional de literatura popular, se adaptou às novas tecnologias de imagem (fotografias, desenhos, fotogramas) para manter sua relevância e atrair novos públicos.</p>
+                <p><strong>Por que as outras alternativas estão incorretas:</strong></p>
+                <ul>
+                    <li><strong>A)</strong> Embora o cordel seja tradição oral, o texto foca na adaptação visual.</li>
+                    <li><strong>B)</strong> O texto demonstra adaptação, não resistência à modernização.</li>
+                    <li><strong>D)</strong> O consumismo não é tema abordado no texto.</li>
+                    <li><strong>E)</strong> Não há preocupação com perda de identidade, mas sim adaptação para mantê-la.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn" id="sociology-prev-btn"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="btn" id="sociology-next-btn">Próxima <i class="fas fa-arrow-right"></i></button>
+            <button class="btn btn-secondary" id="sociology-finish-btn" style="display: none;">Finalizar <i class="fas fa-check"></i></button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="results" id="results">
+            <h2>Resultado do Teste</h2>
+            <div class="score">70%</div>
+            <p>Você acertou 7 de 10 questões!</p>
+            
+            <div class="subjects">
+                <div class="subject-card">
+                    <h3>História</h3>
+                    <p>100% de acerto (2/2)</p>
+                </div>
+                <div class="subject-card">
+                    <h3>Geografia</h3>
+                    <p>100% de acerto (2/2)</p>
+                </div>
+                <div class="subject-card">
+                    <h3>Filosofia</h3>
+                    <p>100% de acerto (2/2)</p>
+                </div>
+                <div class="subject-card">
+                    <h3>Sociologia</h3>
+                    <p>100% de acerto (2/2)</p>
+                </div>
+                <div class="subject-card">
+                    <h3>Linguagens</h3>
+                    <p>50% de acerto (1/2)</p>
+                </div>
+            </div>
+            
+            <a href="#" class="btn">Ver Gabarito Completo</a>
+            <a href="#" class="btn btn-secondary">Refazer Teste</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ENEM Ciências Humanas</h3>
+                <p>Plataforma especializada em preparação para o Exame Nacional do Ensino Médio, com foco em Ciências Humanas e suas Tecnologias.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Equipe SESI Super Humanos</h3>
+                <ul>
+                    <li>João Ubaldo Ribeiro</li>
+                    <li>Luís Eduardo Magalhães</li>
+                    <li>Bahia</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> enem.humanas@sesi.ba.gov.br</li>
+                    <li><i class="fas fa-phone"></i> (71) 99999-9999</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Salvador, BA</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 ENEM Ciências Humanas - SESI Super Humanos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Selecionar áreas do conhecimento
+            const subjectCards = document.querySelectorAll('.feature-card');
+            const subjectQuizzes = document.querySelectorAll('.quiz-container');
+            
+            // Adicionar evento de clique às áreas do conhecimento
+            subjectCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const subject = this.dataset.subject;
+                    showQuiz(subject);
+                });
+            });
+            
+            // Função para mostrar o quiz da disciplina selecionada
+            function showQuiz(subject) {
+                // Ocultar todas as áreas
+                document.getElementById('subjects').style.display = 'none';
+                
+                // Mostrar apenas o quiz da disciplina selecionada
+                document.getElementById(`${subject}-quiz`).style.display = 'block';
+                
+                // Inicializar o quiz
+                initializeQuiz(subject);
+            }
+            
+            // Função para voltar às áreas do conhecimento
+            window.backToSubjects = function() {
+                // Ocultar todos os quizzes
+                subjectQuizzes.forEach(quiz => {
+                    quiz.style.display = 'none';
+                });
+                
+                // Mostrar as áreas do conhecimento
+                document.getElementById('subjects').style.display = 'grid';
+            };
+            
+            // Função para inicializar o quiz
+            function initializeQuiz(subject) {
+                const questions = document.querySelectorAll(`#${subject}-quiz .question`);
+                const nextBtn = document.getElementById(`${subject}-next-btn`);
+                const prevBtn = document.getElementById(`${subject}-prev-btn`);
+                const finishBtn = document.getElementById(`${subject}-finish-btn`);
+                const progressBar = document.getElementById(`${subject}-progress-bar`);
+                const progressText = document.getElementById(`${subject}-progress-text`);
+                
+                let currentQuestion = 0;
+                const totalQuestions = questions.length;
+                
+                // Atualizar barra de progresso
+                function updateProgress() {
+                    const progress = ((currentQuestion + 1) / totalQuestions) * 100;
+                    progressBar.style.width = `${progress}%`;
+                    progressText.textContent = `Questão ${currentQuestion + 1} de ${totalQuestions}`;
+                }
+                
+                // Inicializar progresso
+                updateProgress();
+                
+                // Adicionar evento de clique às opções
+                questions.forEach(question => {
+                    const options = question.querySelectorAll('.option');
+                    options.forEach(option => {
+                        option.addEventListener('click', function() {
+                            // Verificar se já foi respondida
+                            if (question.classList.contains('answered')) return;
+                            
+                            // Marcar como respondida
+                            question.classList.add('answered');
+                            
+                            // Remover seleção de outras opções na mesma questão
+                            options.forEach(opt => opt.classList.remove('selected'));
+                            
+                            // Adicionar seleção à opção clicada
+                            this.classList.add('selected');
+                            
+                            // Verificar se está correta
+                            const isCorrect = this.dataset.correct === 'true';
+                            
+                            if (isCorrect) {
+                                this.classList.add('correct');
+                                // Mostrar mensagem de acerto
+                                const feedback = document.createElement('div');
+                                feedback.className = 'justification';
+                                feedback.innerHTML = '<h4>Resposta Correta!</h4><p>Você selecionou a alternativa correta.</p>';
+                                question.appendChild(feedback);
+                                feedback.style.display = 'block';
+                            } else {
+                                this.classList.add('incorrect');
+                                
+                                // Mostrar a opção correta com animação
+                                options.forEach(opt => {
+                                    if (opt.dataset.correct === 'true') {
+                                        opt.classList.add('correct');
+                                        // Adicionar animação piscando
+                                        opt.style.animation = 'pulseCorrect 1s infinite';
+                                    }
+                                });
+                                
+                                // Mostrar mensagem de erro
+                                const feedback = document.createElement('div');
+                                feedback.className = 'justification';
+                                feedback.innerHTML = '<h4>Resposta Incorreta!</h4><p>A alternativa correta está destacada acima.</p>';
+                                question.appendChild(feedback);
+                                feedback.style.display = 'block';
+                            }
+                        });
+                    });
+                });
+                
+                // Botão Próxima
+                nextBtn.addEventListener('click', function() {
+                    if (currentQuestion < totalQuestions - 1) {
+                        currentQuestion++;
+                        updateProgress();
+                        
+                        if (currentQuestion === totalQuestions - 1) {
+                            nextBtn.style.display = 'none';
+                            finishBtn.style.display = 'inline-block';
+                        }
+                    }
+                });
+                
+                // Botão Anterior
+                prevBtn.addEventListener('click', function() {
+                    if (currentQuestion > 0) {
+                        currentQuestion--;
+                        updateProgress();
+                        
+                        if (currentQuestion < totalQuestions - 1) {
+                            nextBtn.style.display = 'inline-block';
+                            finishBtn.style.display = 'none';
+                        }
+                    }
+                });
+                
+                // Botão Finalizar
+                finishBtn.addEventListener('click', function() {
+                    // Verificar se todas as questões foram respondidas
+                    const answeredQuestions = document.querySelectorAll(`#${subject}-quiz .question.answered`).length;
+                    
+                    if (answeredQuestions === totalQuestions) {
+                        alert(`Você finalizou o simulado de ${subject}!`);
+                        // Aqui você pode adicionar lógica para mostrar resultados específicos da disciplina
+                    } else {
+                        alert(`Por favor, responda todas as ${totalQuestions} questões antes de finalizar!`);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+```
